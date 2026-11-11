@@ -2,6 +2,7 @@
 #include "projet_lo21_library.h"
 
 int main(int argc, char** argv) {
-    printf("Hello world !\n");
+    printf("Bonjour et bienvenue dans ce super programme du projet de LO21 !\n");
+    printf("Bonne journée ! Au revoir !\n");
     return 0;
 }
