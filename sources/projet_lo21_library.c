@@ -1,0 +1,2 @@
+// Créé le mercredi 11 novembre 2026 par Étienne Pacault
+#include "projet_lo21_library.h"
