@@ -27,6 +27,13 @@ typedef struct individu_chaine {
 typedef IndividuChaine* Population;
 
 /*
+* Cette fonction permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
+* --------------------------------------------------------------------------------------------------------
+* @return -> short, l'entier que l'utilisateur a entré.
+*/
+void ask_user_short(short* value, short borne_sup, short borne_inf);
+
+/*
 * Cette fonction permet d'initialiser la liste de bits d'un individu suivant un paradigme itératif.
 * -------------------------------------------------------------------------------------------------
 * @param longIndiv -> short, le nombre de bits désirés pour l'individu.
@@ -68,4 +75,12 @@ ListeBits croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroi
 * @return -> float, la valeur flottante représentant la qualité de l'individu.
 */
 float calcul_qualite_individu(Individu individu);
+
+/*
+* Cette fonction permet d'initialiser une population d'individus de manière aléatoire.
+* ------------------------------------------------------------------------------------
+* @param taille_population -> short, le nombre d'individus que l'on souhaite dans la population.
+* @return -> Population, la population initialisée de manière aléatoire avec ses individus.
+*/
+Population initialize_population(short taille_population);
 #endif
