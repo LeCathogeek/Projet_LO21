@@ -2,17 +2,39 @@
 #include "projet_lo21_library.h"
 
 int main(int argc, char** argv) {
+    // Initialisation des nombres aléatoires et message de bienvenue.
+    srand(time(NULL));
     printf("Bonjour et bienvenue dans ce super programme du projet de LO21 !\n");
+
+    // Enregistrement des variables pour la simulation
+    // La taille de la population
     printf("Veuillez entrer la taille de la population desiree pour cette simulation (entier compris entre 20 et 200) : \n");
     short taille_population = 0;
     ask_user_short(&taille_population, 20, 200);
+    printf("Taille population : %d\n", taille_population);
+
+    // Le nombre de générations
     printf("Veuillez entrer le nombre de generations desire pour cette simulation (entier compris entre 20 et 200) : \n");
     short nombre_generations = 0;
     ask_user_short(&nombre_generations, 20, 200);
+
+    // Le taux de selection
+    printf("Veuillez entrer le taux de selection desire pour cette simulation (entier compris entre 10 et 90) : \n");
+    short tSelect = 0;
+    ask_user_short(&tSelect, 10, 90);
+    
+    // Calcul du nombre d'individus à sélectionner
+    short nb_a_selectionner = (taille_population * tSelect) / 100;
+
+    // Implémentation de l'algorithme donné dans l'énoncé
     Population ma_population = initialize_population(taille_population);
     for (int i = 0; i < nombre_generations; i++) {
-
+        ma_population = nouvelle_generation(ma_population);
+        tri_population(ma_population);
+        select_meilleurs(ma_population, nb_a_selectionner);
     }
+
+    // Message de fin et code de sortie
     printf("Bonne journée ! Au revoir !\n");
     return 0;
 }

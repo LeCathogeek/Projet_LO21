@@ -83,4 +83,32 @@ float calcul_qualite_individu(Individu individu);
 * @return -> Population, la population initialisée de manière aléatoire avec ses individus.
 */
 Population initialize_population(short taille_population);
+
+/*
+* Cette procédure permet de trier en utilisant l'algorithme de QuickSort une population
+* par qualité décroissante.
+* --------------------------------------------------------------------------------------
+* @param a_trier -> Population, la population que l'on souhaite trier
+* @return -> void
+*/
+void tri_population(Population a_trier);
+
+/*
+* Cette procédure permet de garder uniquement les meilleurs individus d'une population
+* en recopiant les t_select premiers individus de la population dans le reste de la liste.
+* ----------------------------------------------------------------------------------------
+* @param a_analyser -> Population, la population que l'on souhaite modifier
+* @param t_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
+* @return -> void
+*/
+void select_meilleurs(Population a_modifier, short t_select);
+
+/*
+* Cette fonction permet de générer une nouvelle population en croisant
+* deux à deux des individus pris au hasard parmi les parents.
+* ---------------------------------------------------------------------
+* @param parents -> Population, la population que l'on souhaite utiliser comme parents.
+* @return -> Population, la nouvelle génération d'enfants.
+*/
+Population nouvelle_generation(Population parents);
 #endif
