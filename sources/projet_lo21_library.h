@@ -12,7 +12,7 @@ typedef struct elem {
     struct elem* next;
 } Element;
 
-typedef Bit* ListeBits;
+typedef Element* ListeBits;
 
 typedef struct individu {
     short longIndiv;

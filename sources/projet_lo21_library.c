@@ -30,7 +30,21 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 * @return -> Individu, un individu avec ses bits initialisés.
 */
 Individu initialize_bits_iterative(short longIndiv) {
-
+    Individu a_retourner;
+    ListeBits la_liste_de_bits;
+    Element *current = (Element*) malloc(sizeof(Element)); 
+    current->value = rand() % 2;
+    current->next = NULL;
+    Element *last = (Element*) malloc(sizeof(Element));
+    for (int i = 0; i < longIndiv ; i++) {
+        *last = *current;
+        current->value = rand() % 2;
+        current->next = last;
+    }
+    la_liste_de_bits = current;
+    a_retourner.longIndiv = longIndiv;
+    a_retourner.liste = la_liste_de_bits;
+    return a_retourner;
 }
 
 /*
@@ -50,6 +64,10 @@ Individu initialize_bits_recursive(short longIndiv) {
 * @return -> int, la valeur entière correspondant à la liste de bits passée en paramètre.
 */
 int decode_bits(ListeBits liste_bits) {
+    ListeBits current = malloc(sizeof(ListeBits));
+    while (current->next) {
+
+    }
     return 0;
 }
 
