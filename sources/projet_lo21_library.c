@@ -155,6 +155,7 @@ float calcul_qualite_individu(Individu individu, char used_function) {
 */
 Population initialize_population(short taille_population) {
     Population a_retourner = (Population) malloc(sizeof(Population));
+    
     for (int i = 0; i < taille_population; i++) {
 
     }
