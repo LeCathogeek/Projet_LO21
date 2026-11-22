@@ -24,37 +24,47 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 }
 
 /*
-* Cette fonction permet d'initialiser la liste de bits d'un individu suivant un paradigme itératif.
+* Cette fonction permet d'initialiser une liste de bits suivant un paradigme itératif.
 * -------------------------------------------------------------------------------------------------
 * @param longIndiv -> short, le nombre de bits désirés pour l'individu.
-* @return -> Individu, un individu avec ses bits initialisés.
+* @return -> ListeBits, une liste de bits initialisée.
 */
-Individu initialize_bits_iterative(short longIndiv) {
+ListeBits initialize_bits_iterative(short longIndiv) {
     Individu a_retourner;
-    ListeBits la_liste_de_bits;
-    Element *current = (Element*) malloc(sizeof(Element)); 
-    current->value = rand() % 2;
-    current->next = NULL;
-    Element *last = (Element*) malloc(sizeof(Element));
-    for (int i = 0; i < longIndiv ; i++) {
-        *last = *current;
-        current->value = rand() % 2;
-        current->next = last;
-    }
-    la_liste_de_bits = current;
     a_retourner.longIndiv = longIndiv;
+    ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
+    Element last_element = (Element) malloc(sizeof(Element));
+    last_element.value = rand() % 2;
+    last_element.next = NULL;
+    Element current = (Element) malloc(sizeof(Element));
+    for (int i = 0; i < (longIndiv - 1); i++) {
+        current.value = rand() % 2;
+        current.next = &last_element;
+        last_element = current;
+    }
+    la_liste_de_bits = &last_element;
     a_retourner.liste = la_liste_de_bits;
+    free(current);
+    free(last_element);
     return a_retourner;
 }
 
 /*
-* Cette fonction permet d'initialiser la liste de bits d'un individu suivant un paradigme récursif.
+* Cette fonction permet d'initialiser une liste de bits suivant un paradigme récursif.
 * -------------------------------------------------------------------------------------------------
 * @param longIndiv -> short, le nombre de bits désirés pour l'individu.
-* @return -> Individu, un individu avec ses bits initialisés.
+* @return -> ListeBits, une liste de bits initialisée.
 */
-Individu initialize_bits_recursive(short longIndiv) {
-
+ListeBits initialize_bits_recursive(short longIndiv) {
+    if (longIndiv == 0) {
+        return NULL;
+    }
+    else {
+        ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
+        la_liste_de_bits->value = rand() % 2;
+        la_liste_de_bits->next = initialize_bits_recursive(longIndiv - 1);
+        return la_liste_de_bits;
+    }
 }
 
 /*
@@ -64,34 +74,77 @@ Individu initialize_bits_recursive(short longIndiv) {
 * @return -> int, la valeur entière correspondant à la liste de bits passée en paramètre.
 */
 int decode_bits(ListeBits liste_bits) {
+    int resultat = 0;
+    short puissance_actuelle = 0;
     ListeBits current = malloc(sizeof(ListeBits));
-    while (current->next) {
-
+    current = liste_bits;
+    char valeur = 0;
+    while (current->next != NULL) {
+        valeur = current->value;
+        resultat += valeur * pow(2, puissance_actuelle);
+        puissance_actuelle++;
+        current = current->next;
     }
-    return 0;
+    free(current);
+    return resultat;
 }
 
 /*
 * Cette fonction permet de croiser deux listes de bits, bits à bits avec une 
-* certaine probabilité passée en paramètre et de retourner la liste croisée.
+* certaine probabilité passée en paramètre.
 * --------------------------------------------------------------------------
 * @param liste_1 -> ListeBits, pointeur sur la première liste de bits que l'on cherche à croiser avec l'autre.
 * @param liste_2 -> ListeBits, pointeur sur la deuxième liste de bits que l'on cherche à croiser avec l'autre.
 * @param pCroise -> float, la probabilité que les bits des deux paramètres passées soient intervertis.
-* @return -> Liste
+* @return -> void
 */
-ListeBits croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise) {
-    return NULL;
+void croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise) {
+    Element current_1 = (Element) malloc(sizeof(Element));
+    current_1 = (*liste_1);
+    Element current_2 = (Element) malloc(sizeof(Element));
+    current_2 = (*liste_2);
+    Bit tmp;
+    while (current_1 != NULL) {
+        if (((rand() % 10000)/ 10000.0) < pCroise) {
+            tmp = current_1.value;
+            current_1.value = current_2.value;
+            current_2.value = current_1.value;
+        }
+        current_1 = current_1.next;
+        current_2 = current_1.next;
+    }
 }
 
 /*
 * Cette fonction permet grâce à la fonction donnée dans l'énoncé, de calculer la qualité d'un individu.
 * -----------------------------------------------------------------------------------------------------
 * @param individu -> Individu, l'individu dont on cherche à évaluer la qualité.
+* @param used_function -> char, une valeur changeant suivant la fonction de calcul de qualité que l'on
+* souhaite utiliser (1 pour f1 et 2 pour f2).
 * @return -> float, la valeur flottante représentant la qualité de l'individu.
 */
-float calcul_qualite_individu(Individu individu) {
-    return 0.0;
+float calcul_qualite_individu(Individu individu, char used_function) {
+    float A = 0.1;
+    short B = 5;
+    short longIndiv = 16;
+    if (used_function == 1) {
+        A = -1;
+        B = 1;
+        longIndiv = 8;
+    }
+    else {
+        A = 0.1;
+        B = 5;
+        longIndiv = 16;
+    }
+    int x = decode_bits(individu.liste);
+    float X = (x / pow(2, longIndiv))* (B - A) + A;
+    if (used_function == 1) {
+        return - pow(X, 2);
+    }
+    else {
+        return - logf(X);
+    }
 }
 
 /*
@@ -101,7 +154,11 @@ float calcul_qualite_individu(Individu individu) {
 * @return -> Population, la population initialisée de manière aléatoire avec ses individus.
 */
 Population initialize_population(short taille_population) {
-    return NULL;
+    Population a_retourner = (Population) malloc(sizeof(Population));
+    for (int i = 0; i < taille_population; i++) {
+
+    }
+    return a_retourner;
 }
 
 /*

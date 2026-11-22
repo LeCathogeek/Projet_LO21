@@ -1,9 +1,11 @@
 // Créé le mercredi 11 novembre 2026 par Étienne Pacault
 #ifndef PROJET_LO21_LIBRARY_H
 #define PROJET_LO21_LIBRARY_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <math.h>
 
 typedef unsigned char Bit;
 
@@ -34,20 +36,20 @@ typedef IndividuChaine* Population;
 void ask_user_short(short* value, short borne_sup, short borne_inf);
 
 /*
-* Cette fonction permet d'initialiser la liste de bits d'un individu suivant un paradigme itératif.
+* Cette fonction permet d'initialiser une liste de bits suivant un paradigme itératif.
 * -------------------------------------------------------------------------------------------------
 * @param longIndiv -> short, le nombre de bits désirés pour l'individu.
-* @return -> Individu, un individu avec ses bits initialisés.
+* @return -> ListeBits, une liste de bits initialisée.
 */
-Individu initialize_bits_iterative(short longIndiv);
+ListeBits initialize_bits_iterative(short longIndiv);
 
 /*
-* Cette fonction permet d'initialiser la liste de bits d'un individu suivant un paradigme récursif.
+* Cette fonction permet d'initialiser une liste de bits suivant un paradigme récursif.
 * -------------------------------------------------------------------------------------------------
 * @param longIndiv -> short, le nombre de bits désirés pour l'individu.
-* @return -> Individu, un individu avec ses bits initialisés.
+* @return -> ListeBits, une liste de bits initialisée.
 */
-Individu initialize_bits_recursive(short longIndiv);
+ListeBits initialize_bits_recursive(short longIndiv);
 
 /*
 * Cette fonction permet de décoder une liste de bits et de donner la valeur entière correspondante.
@@ -59,22 +61,24 @@ int decode_bits(ListeBits liste_bits);
 
 /*
 * Cette fonction permet de croiser deux listes de bits, bits à bits avec une 
-* certaine probabilité passée en paramètre et de retourner la liste croisée.
+* certaine probabilité passée en paramètre.
 * --------------------------------------------------------------------------
 * @param liste_1 -> ListeBits, pointeur sur la première liste de bits que l'on cherche à croiser avec l'autre.
 * @param liste_2 -> ListeBits, pointeur sur la deuxième liste de bits que l'on cherche à croiser avec l'autre.
 * @param pCroise -> float, la probabilité que les bits des deux paramètres passées soient intervertis.
-* @return -> Liste
+* @return -> void
 */
-ListeBits croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise);
+void croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise);
 
 /*
 * Cette fonction permet grâce à la fonction donnée dans l'énoncé, de calculer la qualité d'un individu.
 * -----------------------------------------------------------------------------------------------------
 * @param individu -> Individu, l'individu dont on cherche à évaluer la qualité.
+* @param used_function -> char, une valeur changeant suivant la fonction de calcul de qualité que l'on
+* souhaite utiliser (1 pour f1 et 2 pour f2).
 * @return -> float, la valeur flottante représentant la qualité de l'individu.
 */
-float calcul_qualite_individu(Individu individu);
+float calcul_qualite_individu(Individu individu, char used_function);
 
 /*
 * Cette fonction permet d'initialiser une population d'individus de manière aléatoire.
