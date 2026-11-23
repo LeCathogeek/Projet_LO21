@@ -30,23 +30,18 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 * @return -> ListeBits, une liste de bits initialisée.
 */
 ListeBits initialize_bits_iterative(short longIndiv) {
-    Individu a_retourner;
-    a_retourner.longIndiv = longIndiv;
     ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
-    Element last_element = (Element) malloc(sizeof(Element));
+    Element last_element;
     last_element.value = rand() % 2;
     last_element.next = NULL;
-    Element current = (Element) malloc(sizeof(Element));
+    Element current;
     for (int i = 0; i < (longIndiv - 1); i++) {
         current.value = rand() % 2;
         current.next = &last_element;
         last_element = current;
     }
     la_liste_de_bits = &last_element;
-    a_retourner.liste = la_liste_de_bits;
-    free(current);
-    free(last_element);
-    return a_retourner;
+    return la_liste_de_bits;
 }
 
 /*
@@ -99,19 +94,24 @@ int decode_bits(ListeBits liste_bits) {
 * @return -> void
 */
 void croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise) {
-    Element current_1 = (Element) malloc(sizeof(Element));
+    Element current_1;
     current_1 = (*liste_1);
-    Element current_2 = (Element) malloc(sizeof(Element));
+    Element current_2;
     current_2 = (*liste_2);
     Bit tmp;
-    while (current_1 != NULL) {
+    while (current_1.next != NULL) {
         if (((rand() % 10000)/ 10000.0) < pCroise) {
             tmp = current_1.value;
             current_1.value = current_2.value;
             current_2.value = current_1.value;
         }
-        current_1 = current_1.next;
-        current_2 = current_1.next;
+        current_1 = (*current_1.next);
+        current_2 = (*current_2.next);
+    }
+    if (((rand() % 10000)/ 10000.0) < pCroise) {
+            tmp = current_1.value;
+            current_1.value = current_2.value;
+            current_2.value = current_1.value;
     }
 }
 
@@ -153,23 +153,21 @@ Population initialize_population(short taille_population, short longIndiv) {
     Population a_retourner = (Population) malloc(sizeof(Population));
     IndividuChaine nouvel_individu_chaine;
     Individu nouvel_individu;
-    Individu ancien_individu = (Individu) malloc(sizeof(Individu));
+    Individu ancien_individu;
     ancien_individu.longIndiv = longIndiv;
     ancien_individu.liste = initialize_bits_iterative(ancien_individu.longIndiv);
-    IndividuChaine ancien_individu_chaine = (IndividuChaine) malloc(sizeof(IndividuChaine));
+    IndividuChaine ancien_individu_chaine;
     ancien_individu_chaine.next = NULL;
     ancien_individu_chaine.individu = ancien_individu;
     for (int i = 0; i < taille_population; i++) {
-        nouvel_individu = (Individu) malloc(sizeof(Individu));
         nouvel_individu.longIndiv = longIndiv;
         nouvel_individu.liste = initialize_bits_iterative(longIndiv);
-        nouvel_individu_chaine = (IndividuChaine) malloc(sizeof(IndividuChaine));
         nouvel_individu_chaine.individu = nouvel_individu;
-        nouvel_individu_chaine.next = ancien_individu_chaine;
+        nouvel_individu_chaine.next = &ancien_individu_chaine;
         ancien_individu = nouvel_individu;
         ancien_individu_chaine = nouvel_individu_chaine;
     }
-    a_retourner = (*nouvel_individu_chaine);
+    a_retourner = &nouvel_individu_chaine;
     return a_retourner;
 }
 

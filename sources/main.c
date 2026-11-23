@@ -11,17 +11,19 @@ int main(int argc, char** argv) {
     printf("Veuillez entrer la taille de la population desiree pour cette simulation (entier compris entre 20 et 200) : \n");
     short taille_population = 20;
     ask_user_short(&taille_population, 20, 200);
-    printf("Taille population : %d\n", taille_population);
+    printf("Taille de la population : %d\n\n", taille_population);
 
     // Le nombre de générations
     printf("Veuillez entrer le nombre de generations desire pour cette simulation (entier compris entre 20 et 200) : \n");
     short nombre_generations = 20;
     ask_user_short(&nombre_generations, 20, 200);
+    printf("Nombre de generations : %d\n\n", nombre_generations);
 
     // Le taux de selection
     printf("Veuillez entrer le taux de selection desire pour cette simulation (entier compris entre 10 et 90) : \n");
     short tSelect = 10;
     ask_user_short(&tSelect, 10, 90);
+    printf("Taux de selection : %d\n\n", tSelect);
     
     // Calcul du nombre d'individus à sélectionner
     short nb_a_selectionner = (taille_population * tSelect) / 100;
@@ -35,11 +37,12 @@ int main(int argc, char** argv) {
     if (fonction == 2) {
         longIndiv = 16;
     }
+    printf("Fonction choisie : f%d\n\n", fonction);
 
     // Implémentation de l'algorithme donné dans l'énoncé
     Population ma_population = initialize_population(taille_population, longIndiv);
     for (int i = 0; i < nombre_generations; i++) {
-        ma_population = nouvelle_generation(ma_population);
+        ma_population = nouvelle_generation(ma_population, taille_population);
         tri_population(ma_population);
         select_meilleurs(ma_population, nb_a_selectionner);
     }
