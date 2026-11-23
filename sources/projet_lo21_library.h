@@ -84,9 +84,10 @@ float calcul_qualite_individu(Individu individu, char used_function);
 * Cette fonction permet d'initialiser une population d'individus de manière aléatoire.
 * ------------------------------------------------------------------------------------
 * @param taille_population -> short, le nombre d'individus que l'on souhaite dans la population.
+* @param longIndiv -> short, la longueur de la liste de bits d'un individu.
 * @return -> Population, la population initialisée de manière aléatoire avec ses individus.
 */
-Population initialize_population(short taille_population);
+Population initialize_population(short taille_population, short longIndiv);
 
 /*
 * Cette procédure permet de trier en utilisant l'algorithme de QuickSort une population
@@ -112,7 +113,8 @@ void select_meilleurs(Population a_modifier, short t_select);
 * deux à deux des individus pris au hasard parmi les parents.
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
+* @param taillePopulation -> short, la taille de la population de la simulation.
 * @return -> Population, la nouvelle génération d'enfants.
 */
-Population nouvelle_generation(Population parents);
+Population nouvelle_generation(Population parents, short taillePopulation);
 #endif

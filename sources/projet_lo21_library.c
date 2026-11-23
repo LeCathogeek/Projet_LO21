@@ -132,11 +132,6 @@ float calcul_qualite_individu(Individu individu, char used_function) {
         B = 1;
         longIndiv = 8;
     }
-    else {
-        A = 0.1;
-        B = 5;
-        longIndiv = 16;
-    }
     int x = decode_bits(individu.liste);
     float X = (x / pow(2, longIndiv))* (B - A) + A;
     if (used_function == 1) {
@@ -151,14 +146,30 @@ float calcul_qualite_individu(Individu individu, char used_function) {
 * Cette fonction permet d'initialiser une population d'individus de manière aléatoire.
 * ------------------------------------------------------------------------------------
 * @param taille_population -> short, le nombre d'individus que l'on souhaite dans la population.
+* @param longIndiv -> short, la longueur de la liste de bits d'un individu.
 * @return -> Population, la population initialisée de manière aléatoire avec ses individus.
 */
-Population initialize_population(short taille_population) {
+Population initialize_population(short taille_population, short longIndiv) {
     Population a_retourner = (Population) malloc(sizeof(Population));
-    
+    IndividuChaine nouvel_individu_chaine;
+    Individu nouvel_individu;
+    Individu ancien_individu = (Individu) malloc(sizeof(Individu));
+    ancien_individu.longIndiv = longIndiv;
+    ancien_individu.liste = initialize_bits_iterative(ancien_individu.longIndiv);
+    IndividuChaine ancien_individu_chaine = (IndividuChaine) malloc(sizeof(IndividuChaine));
+    ancien_individu_chaine.next = NULL;
+    ancien_individu_chaine.individu = ancien_individu;
     for (int i = 0; i < taille_population; i++) {
-
+        nouvel_individu = (Individu) malloc(sizeof(Individu));
+        nouvel_individu.longIndiv = longIndiv;
+        nouvel_individu.liste = initialize_bits_iterative(longIndiv);
+        nouvel_individu_chaine = (IndividuChaine) malloc(sizeof(IndividuChaine));
+        nouvel_individu_chaine.individu = nouvel_individu;
+        nouvel_individu_chaine.next = ancien_individu_chaine;
+        ancien_individu = nouvel_individu;
+        ancien_individu_chaine = nouvel_individu_chaine;
     }
+    a_retourner = (*nouvel_individu_chaine);
     return a_retourner;
 }
 
@@ -190,8 +201,11 @@ void select_meilleurs(Population a_modifier, short t_select) {
 * deux à deux des individus pris au hasard parmi les parents.
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
+* @param taillePopulation -> short, la taille de la population de la simulation.
 * @return -> Population, la nouvelle génération d'enfants.
 */
-Population nouvelle_generation(Population parents) {
+Population nouvelle_generation(Population parents, short taillePopulation) {
+    while (parents != NULL) {
 
+    }
 }

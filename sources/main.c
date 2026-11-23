@@ -9,25 +9,35 @@ int main(int argc, char** argv) {
     // Enregistrement des variables pour la simulation
     // La taille de la population
     printf("Veuillez entrer la taille de la population desiree pour cette simulation (entier compris entre 20 et 200) : \n");
-    short taille_population = 0;
+    short taille_population = 20;
     ask_user_short(&taille_population, 20, 200);
     printf("Taille population : %d\n", taille_population);
 
     // Le nombre de générations
     printf("Veuillez entrer le nombre de generations desire pour cette simulation (entier compris entre 20 et 200) : \n");
-    short nombre_generations = 0;
+    short nombre_generations = 20;
     ask_user_short(&nombre_generations, 20, 200);
 
     // Le taux de selection
     printf("Veuillez entrer le taux de selection desire pour cette simulation (entier compris entre 10 et 90) : \n");
-    short tSelect = 0;
+    short tSelect = 10;
     ask_user_short(&tSelect, 10, 90);
     
     // Calcul du nombre d'individus à sélectionner
     short nb_a_selectionner = (taille_population * tSelect) / 100;
 
+    // La fonction de calcul à utiliser
+    printf("Veuillez entrer la fonction de calcul que vous souhaitez utiliser : \n");
+    short fonction = 1;
+    short longIndiv = 8;
+    ask_user_short(&fonction, 1, 2);
+    // On change la longueur de la liste de Bits d'un individu en fonction de la fonction de calcul de qualité utilisée.
+    if (fonction == 2) {
+        longIndiv = 16;
+    }
+
     // Implémentation de l'algorithme donné dans l'énoncé
-    Population ma_population = initialize_population(taille_population);
+    Population ma_population = initialize_population(taille_population, longIndiv);
     for (int i = 0; i < nombre_generations; i++) {
         ma_population = nouvelle_generation(ma_population);
         tri_population(ma_population);
