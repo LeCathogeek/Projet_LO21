@@ -94,9 +94,10 @@ Population initialize_population(short taille_population, short longIndiv);
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
+* @param fonctionUtilisee -> short, le code de la fonction utilisée pour la qualité
 * @return -> void
 */
-void tri_population(Population a_trier);
+void tri_population(Population a_trier, short fonctionUtilisee);
 
 /*
 * Cette procédure permet de garder uniquement les meilleurs individus d'une population

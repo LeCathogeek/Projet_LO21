@@ -31,16 +31,12 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 */
 ListeBits initialize_bits_iterative(short longIndiv) {
     ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
-    Element last_element;
-    last_element.value = rand() % 2;
-    last_element.next = NULL;
-    Element current;
     for (int i = 0; i < (longIndiv - 1); i++) {
-        current.value = rand() % 2;
-        current.next = &last_element;
-        last_element = current;
+        ListeBits current = (ListeBits) malloc(sizeof(ListeBits));
+        current->value = rand() % 2;
+        current->next = la_liste_de_bits;
+        la_liste_de_bits = current;
     }
-    la_liste_de_bits = &last_element;
     return la_liste_de_bits;
 }
 
@@ -94,24 +90,19 @@ int decode_bits(ListeBits liste_bits) {
 * @return -> void
 */
 void croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise) {
-    Element current_1;
-    current_1 = (*liste_1);
-    Element current_2;
-    current_2 = (*liste_2);
+    ListeBits current_1 = (ListeBits) malloc(sizeof(ListeBits));
+    current_1 = liste_1;
+    ListeBits current_2 = (ListeBits) malloc(sizeof(ListeBits));
+    current_2 = liste_2;
     Bit tmp;
-    while (current_1.next != NULL) {
+    while (current_1 != NULL) {
         if (((rand() % 10000)/ 10000.0) < pCroise) {
-            tmp = current_1.value;
-            current_1.value = current_2.value;
-            current_2.value = current_1.value;
+            tmp = current_1->value;
+            current_1->value = current_2->value;
+            current_2->value = tmp;
         }
-        current_1 = (*current_1.next);
-        current_2 = (*current_2.next);
-    }
-    if (((rand() % 10000)/ 10000.0) < pCroise) {
-            tmp = current_1.value;
-            current_1.value = current_2.value;
-            current_2.value = current_1.value;
+        current_1 = current_1->next;
+        current_2 = current_2->next;
     }
 }
 
@@ -150,24 +141,17 @@ float calcul_qualite_individu(Individu individu, char used_function) {
 * @return -> Population, la population initialisée de manière aléatoire avec ses individus.
 */
 Population initialize_population(short taille_population, short longIndiv) {
+    printf("Initialisation de la population...\n\n");
     Population a_retourner = (Population) malloc(sizeof(Population));
-    IndividuChaine nouvel_individu_chaine;
-    Individu nouvel_individu;
-    Individu ancien_individu;
-    ancien_individu.longIndiv = longIndiv;
-    ancien_individu.liste = initialize_bits_iterative(ancien_individu.longIndiv);
-    IndividuChaine ancien_individu_chaine;
-    ancien_individu_chaine.next = NULL;
-    ancien_individu_chaine.individu = ancien_individu;
     for (int i = 0; i < taille_population; i++) {
-        nouvel_individu.longIndiv = longIndiv;
-        nouvel_individu.liste = initialize_bits_iterative(longIndiv);
-        nouvel_individu_chaine.individu = nouvel_individu;
-        nouvel_individu_chaine.next = &ancien_individu_chaine;
-        ancien_individu = nouvel_individu;
-        ancien_individu_chaine = nouvel_individu_chaine;
+        printf("Creation de l'individu n°%d.\n", (i+1));
+        Population current = (Population) malloc(sizeof(Population));
+        current->individu.longIndiv = longIndiv;
+        current->individu.liste = initialize_bits_iterative(current->individu.longIndiv);
+        current->next = a_retourner;
+        printf("Resultat de ses bits : %d\n", decode_bits(current->individu.liste));
+        a_retourner = current;
     }
-    a_retourner = &nouvel_individu_chaine;
     return a_retourner;
 }
 
@@ -176,9 +160,10 @@ Population initialize_population(short taille_population, short longIndiv) {
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
+* @param fonctionUtilisee -> short, le code de la fonction utilisée pour la qualité
 * @return -> void
 */
-void tri_population(Population a_trier) {
+void tri_population(Population a_trier, short fonctionUtilisee) {
 
 }
 
