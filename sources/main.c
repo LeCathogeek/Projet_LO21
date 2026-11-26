@@ -43,8 +43,8 @@ int main(int argc, char** argv) {
     Population ma_population = initialize_population(taille_population, longIndiv);
     for (int i = 0; i < nombre_generations; i++) {
         ma_population = nouvelle_generation(ma_population, taille_population);
-        tri_population(ma_population, fonction);
-        select_meilleurs(ma_population, nb_a_selectionner);
+        ma_population = tri_population(ma_population, taille_population, fonction);
+        select_meilleurs(ma_population, nb_a_selectionner, longIndiv);
     }
 
     // Message de fin et code de sortie

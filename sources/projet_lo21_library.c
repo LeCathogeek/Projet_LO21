@@ -160,11 +160,46 @@ Population initialize_population(short taille_population, short longIndiv) {
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
+* @param taillePopulation -> short, la taille de la population à trier
 * @param fonctionUtilisee -> short, le code de la fonction utilisée pour la qualité
-* @return -> void
+* @return -> Population, la population triée
 */
-void tri_population(Population a_trier, short fonctionUtilisee) {
-
+Population tri_population(Population a_trier, short taillePopulation, short fonctionUtilisee) {
+    if (taillePopulation > 1) {
+        Population avant = (Population) malloc(sizeof(Population));
+        avant = NULL;
+        Population apres = (Population) malloc(sizeof(Population));
+        apres = NULL;
+        Population a_trier_copie = (Population) malloc(sizeof(Population));
+        a_trier_copie = a_trier;
+        short nombre_avant = 0;
+        short nombre_apres = 0;
+        short valeur_pivot = calcul_qualite_individu(a_trier->individu, fonctionUtilisee);
+        while (a_trier != NULL) {
+            if (calcul_qualite_individu(a_trier->individu, fonctionUtilisee) < valeur_pivot) {
+                nombre_avant++;
+                a_trier->next = avant;
+                avant = a_trier;
+            }
+            else {
+                nombre_apres++;
+                a_trier->next = apres;
+                apres = a_trier;
+            }
+            a_trier = a_trier->next;
+        }
+        avant = tri_population(avant, nombre_avant, fonctionUtilisee);
+        Population avant_copie = (Population) malloc(sizeof(Population));
+        avant_copie = avant;
+        while (avant_copie->next != NULL) {
+            avant_copie = avant_copie->next;
+        }
+        avant_copie->next = a_trier_copie;
+        apres = tri_population(apres, nombre_apres, fonctionUtilisee);
+        a_trier_copie->next = apres;
+        return avant;
+    }
+    return a_trier;
 }
 
 /*
@@ -172,10 +207,11 @@ void tri_population(Population a_trier, short fonctionUtilisee) {
 * en recopiant les t_select premiers individus de la population dans le reste de la liste.
 * ----------------------------------------------------------------------------------------
 * @param a_analyser -> Population, la population que l'on souhaite modifier
-* @param t_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
-* @return -> void
+* @param nombre_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
+* @param longIndiv -> short, la longueur d'un individu
+* @return -> Population, la population selectionnee
 */
-void select_meilleurs(Population a_modifier, short t_select) {
+Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv) {
 
 }
 
@@ -188,7 +224,4 @@ void select_meilleurs(Population a_modifier, short t_select) {
 * @return -> Population, la nouvelle génération d'enfants.
 */
 Population nouvelle_generation(Population parents, short taillePopulation) {
-    while (parents != NULL) {
-
-    }
 }

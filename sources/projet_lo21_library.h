@@ -94,20 +94,22 @@ Population initialize_population(short taille_population, short longIndiv);
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
+* @param taillePopulation -> short, la taille de la population à trier
 * @param fonctionUtilisee -> short, le code de la fonction utilisée pour la qualité
-* @return -> void
+* @return -> Population, la population triée
 */
-void tri_population(Population a_trier, short fonctionUtilisee);
+Population tri_population(Population a_trier, short taillePopulation, short fonctionUtilisee);
 
 /*
 * Cette procédure permet de garder uniquement les meilleurs individus d'une population
 * en recopiant les t_select premiers individus de la population dans le reste de la liste.
 * ----------------------------------------------------------------------------------------
 * @param a_analyser -> Population, la population que l'on souhaite modifier
-* @param t_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
-* @return -> void
+* @param nombre_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
+* @param longIndiv -> short, la longueur d'un individu
+* @return -> Population, la population sélectionnée
 */
-void select_meilleurs(Population a_modifier, short t_select);
+Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv);
 
 /*
 * Cette fonction permet de générer une nouvelle population en croisant
