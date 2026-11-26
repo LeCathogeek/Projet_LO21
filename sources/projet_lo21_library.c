@@ -174,14 +174,18 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
         a_trier_copie = a_trier;
         short nombre_avant = 0;
         short nombre_apres = 0;
-        short valeur_pivot = calcul_qualite_individu(a_trier->individu, fonctionUtilisee);
+        float valeur_pivot = calcul_qualite_individu(a_trier->individu, fonctionUtilisee);
+        printf("La qualite de base : %.2f\n", valeur_pivot);
         while (a_trier != NULL) {
+            printf("Qualite actuelle : %.2f\n", calcul_qualite_individu(a_trier->individu, fonctionUtilisee));
             if (calcul_qualite_individu(a_trier->individu, fonctionUtilisee) < valeur_pivot) {
+                printf("Direction avant !\n");
                 nombre_avant++;
                 a_trier->next = avant;
                 avant = a_trier;
             }
             else {
+                printf("Direction apres !\n");
                 nombre_apres++;
                 a_trier->next = apres;
                 apres = a_trier;
