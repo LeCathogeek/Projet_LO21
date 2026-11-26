@@ -17,10 +17,10 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
         buffer[buffer_size] = '\0';
         *value = strtod(buffer, NULL);
         free(buffer);
-        if (*value < borne_inf && borne_sup < *value) {
+        if (*value < borne_inf || borne_sup < *value) {
             printf("Attention ! Valeur incorrecte.\n Veuillez entrer une valeur comprise entre %d et %d s'il vous plait.\n", borne_inf, borne_sup);
         }
-    } while (*value < borne_inf && borne_sup < *value);
+    } while (*value < borne_inf || borne_sup < *value);
 }
 
 /*
@@ -30,7 +30,7 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 * @return -> ListeBits, une liste de bits initialisée.
 */
 ListeBits initialize_bits_iterative(short longIndiv) {
-    ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
+    ListeBits la_liste_de_bits = NULL;
     for (int i = 0; i < (longIndiv - 1); i++) {
         ListeBits current = (ListeBits) malloc(sizeof(ListeBits));
         current->value = rand() % 2;
@@ -67,16 +67,14 @@ ListeBits initialize_bits_recursive(short longIndiv) {
 int decode_bits(ListeBits liste_bits) {
     int resultat = 0;
     short puissance_actuelle = 0;
-    ListeBits current = malloc(sizeof(ListeBits));
-    current = liste_bits;
+    ListeBits current = liste_bits;
     char valeur = 0;
-    while (current->next != NULL) {
+    while (current != NULL) {
         valeur = current->value;
         resultat += valeur * pow(2, puissance_actuelle);
         puissance_actuelle++;
         current = current->next;
     }
-    free(current);
     return resultat;
 }
 
@@ -90,10 +88,8 @@ int decode_bits(ListeBits liste_bits) {
 * @return -> void
 */
 void croisement_de_listes(ListeBits liste_1, ListeBits liste_2, float pCroise) {
-    ListeBits current_1 = (ListeBits) malloc(sizeof(ListeBits));
-    current_1 = liste_1;
-    ListeBits current_2 = (ListeBits) malloc(sizeof(ListeBits));
-    current_2 = liste_2;
+    ListeBits current_1 = liste_1;
+    ListeBits current_2 = liste_2;
     Bit tmp;
     while (current_1 != NULL) {
         if (((rand() % 10000)/ 10000.0) < pCroise) {
@@ -142,7 +138,7 @@ float calcul_qualite_individu(Individu individu, char used_function) {
 */
 Population initialize_population(short taille_population, short longIndiv) {
     printf("Initialisation de la population...\n\n");
-    Population a_retourner = (Population) malloc(sizeof(Population));
+    Population a_retourner = NULL;
     for (int i = 0; i < taille_population; i++) {
         printf("Creation de l'individu n°%d.\n", (i+1));
         Population current = (Population) malloc(sizeof(Population));
@@ -165,42 +161,42 @@ Population initialize_population(short taille_population, short longIndiv) {
 * @return -> Population, la population triée
 */
 Population tri_population(Population a_trier, short taillePopulation, short fonctionUtilisee) {
-    if (taillePopulation > 1) {
-        Population avant = (Population) malloc(sizeof(Population));
-        avant = NULL;
-        Population apres = (Population) malloc(sizeof(Population));
-        apres = NULL;
-        Population a_trier_copie = (Population) malloc(sizeof(Population));
-        a_trier_copie = a_trier;
+    if (taillePopulation > 1 && a_trier != NULL && a_trier->next != NULL) {
+        Population avant = NULL;
+        Population apres = NULL;
+        Population a_trier_copie = a_trier;
         short nombre_avant = 0;
         short nombre_apres = 0;
         float valeur_pivot = calcul_qualite_individu(a_trier->individu, fonctionUtilisee);
-        printf("La qualite de base : %.2f\n", valeur_pivot);
-        while (a_trier != NULL) {
-            printf("Qualite actuelle : %.2f\n", calcul_qualite_individu(a_trier->individu, fonctionUtilisee));
-            if (calcul_qualite_individu(a_trier->individu, fonctionUtilisee) < valeur_pivot) {
-                printf("Direction avant !\n");
+        Population pivot = a_trier;
+        Population courant = pivot->next;
+        pivot->next = NULL;
+        Population suivant = NULL;
+        while (courant != NULL) {
+            suivant = courant->next;
+            if (calcul_qualite_individu(courant->individu, fonctionUtilisee) > valeur_pivot) {
                 nombre_avant++;
-                a_trier->next = avant;
-                avant = a_trier;
+                courant->next = avant;
+                avant = courant;
             }
             else {
-                printf("Direction apres !\n");
                 nombre_apres++;
-                a_trier->next = apres;
-                apres = a_trier;
+                courant->next = apres;
+                apres = courant;
             }
-            a_trier = a_trier->next;
+            courant = suivant;
         }
         avant = tri_population(avant, nombre_avant, fonctionUtilisee);
-        Population avant_copie = (Population) malloc(sizeof(Population));
-        avant_copie = avant;
+        apres = tri_population(apres, nombre_apres, fonctionUtilisee);
+        pivot->next = apres;
+        if (avant == NULL) {
+            return pivot;
+        }
+        Population avant_copie = avant;
         while (avant_copie->next != NULL) {
             avant_copie = avant_copie->next;
         }
-        avant_copie->next = a_trier_copie;
-        apres = tri_population(apres, nombre_apres, fonctionUtilisee);
-        a_trier_copie->next = apres;
+        avant_copie->next = pivot;
         return avant;
     }
     return a_trier;
@@ -216,7 +212,25 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
 * @return -> Population, la population selectionnee
 */
 Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv) {
-
+    Population copie = a_modifier;
+    int i = 0;
+    int go_to = 0;
+    while (copie != NULL) {
+        if (i > (nombre_select-1)) {
+            Population copie_2 = a_modifier;
+            go_to = i % nombre_select;
+            for (int j = 0; j < go_to; j++) {
+                copie_2 = copie_2->next;
+            }
+            ListeBits nouvelle_liste = ;
+            while (copie->individu.liste != NULL) {
+                copie->individu.liste = copie->individu.liste->next;
+            }
+            copie->individu.liste = nouvelle_liste;
+        }
+        copie = copie->next;
+        i++;
+    }
 }
 
 /*
@@ -225,7 +239,16 @@ Population select_meilleurs(Population a_modifier, short nombre_select, short lo
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
 * @param taillePopulation -> short, la taille de la population de la simulation.
+* @param pCroise -> float, la probabilité que l'on intervertisse les deux listes
 * @return -> Population, la nouvelle génération d'enfants.
 */
-Population nouvelle_generation(Population parents, short taillePopulation) {
+Population nouvelle_generation(Population parents, short taillePopulation, float pCroise) {
+    Population nouvelle_population = NULL;
+    char* pris_ou_non = malloc(sizeof(char) * taillePopulation);
+    for (int i = 0; i < taillePopulation; i++) {
+        pris_ou_non[i] = 'n';
+    }
+    croisement_de_listes(, pCroise);
+    free(pris_ou_non);
+    return nouvelle_population;
 }

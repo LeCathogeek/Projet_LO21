@@ -117,7 +117,8 @@ Population select_meilleurs(Population a_modifier, short nombre_select, short lo
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
 * @param taillePopulation -> short, la taille de la population de la simulation.
+* @param pCroise -> float, la probabilité que l'on intervertisse les deux listes
 * @return -> Population, la nouvelle génération d'enfants.
 */
-Population nouvelle_generation(Population parents, short taillePopulation);
+Population nouvelle_generation(Population parents, short taillePopulation, float pCroise);
 #endif
