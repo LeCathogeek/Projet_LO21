@@ -54,15 +54,17 @@ int main(int argc, char** argv) {
     printf(" - Valeur de l'individu : %d\n", decode_bits(ma_population->individu.liste));
     printf(" - Qualite de l'individu : %.2f\n", calcul_qualite_individu(ma_population->individu, fonction));
     ListeBits copie;
+    Population copie_2;
     while (ma_population != NULL) {
+        copie_2 = ma_population->next;
         while (ma_population->individu.liste != NULL) {
             copie = ma_population->individu.liste->next;
             free(ma_population->individu.liste);
             ma_population->individu.liste = copie;
         }
-        ma_population = ma_population->next;
+        free(ma_population);
+        ma_population = copie_2;
     }
-    free(ma_population);
     printf("\nBonne journée ! Au revoir !\n");
     return 0;
 }
