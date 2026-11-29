@@ -6,6 +6,8 @@ int main(int argc, char** argv) {
     srand(time(NULL));
     printf("Bonjour et bienvenue dans ce super programme du projet de LO21 !\n");
 
+    const float pCroise = 0.5;
+
     // Enregistrement des variables pour la simulation
     // La taille de la population
     printf("Veuillez entrer la taille de la population desiree pour cette simulation (entier compris entre 20 et 200) : \n");
@@ -42,7 +44,7 @@ int main(int argc, char** argv) {
     // Implémentation de l'algorithme donné dans l'énoncé
     Population ma_population = initialize_population(taille_population, longIndiv);
     for (int i = 0; i < nombre_generations; i++) {
-        nouvelle_generation(ma_population, taille_population);
+        nouvelle_generation(ma_population, taille_population, pCroise);
         ma_population = tri_population(ma_population, taille_population, fonction);
         select_meilleurs(ma_population, nb_a_selectionner, longIndiv);
     }

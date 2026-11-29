@@ -2,7 +2,7 @@
 #include "projet_lo21_library.h"
 
 /*
-* Cette fonction permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
+* Cette procédure permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
 * --------------------------------------------------------------------------------------------------------
 * @return -> short, l'entier que l'utilisateur a entré.
 */
@@ -79,7 +79,7 @@ int decode_bits(ListeBits liste_bits) {
 }
 
 /*
-* Cette fonction permet de croiser deux listes de bits, bits à bits avec une 
+* Cette procédure permet de croiser deux listes de bits, bits à bits avec une 
 * certaine probabilité passée en paramètre.
 * --------------------------------------------------------------------------
 * @param liste_1 -> ListeBits, pointeur sur la première liste de bits que l'on cherche à croiser avec l'autre.
@@ -152,7 +152,7 @@ Population initialize_population(short taille_population, short longIndiv) {
 }
 
 /*
-* Cette procédure permet de trier en utilisant l'algorithme de QuickSort une population
+* Cette fonction permet de trier en utilisant l'algorithme de QuickSort une population
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
@@ -209,9 +209,9 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
 * @param a_analyser -> Population, la population que l'on souhaite modifier
 * @param nombre_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
 * @param longIndiv -> short, la longueur d'un individu
-* @return -> Population, la population selectionnee
+* @return -> void
 */
-Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv) {
+void select_meilleurs(Population a_modifier, short nombre_select, short longIndiv) {
     // On garde en mémoire le pointeur vers le début de la population.
     Population copie = a_modifier;
 
@@ -249,6 +249,23 @@ Population select_meilleurs(Population a_modifier, short nombre_select, short lo
 }
 
 /*
+* Cette fonction permet de savoir si tous les couples se sont mélangés.
+* ---------------------------------------------------------------------
+* @param tableau_disponibilites -> int* le tableau de disponibilités de nos individus.
+* @param longueurTableau -> la longueur du tableau
+* @return -> int, le nombre d'individus restants à mélanger.
+*/
+int check_couples(int* tableau_disponibilites, int longueurTableau) {
+    int result = 0;
+    for (int i = 0; i < longueurTableau; i++) {
+        if (tableau_disponibilites[i] == 0) {
+            result++;
+        }
+    }
+    return result;
+}
+
+/*
 * Cette procédure permet de générer une nouvelle population en croisant
 * deux à deux des individus pris au hasard parmi les parents.
 * ---------------------------------------------------------------------
@@ -258,5 +275,55 @@ Population select_meilleurs(Population a_modifier, short nombre_select, short lo
 * @return -> void
 */
 void nouvelle_generation(Population parents, short taillePopulation, float pCroise) {
-
+    int* tableau_disponibilites = (int*) malloc(sizeof(int) * taillePopulation);
+    for (int i = 0; i < taillePopulation; i++) {
+        tableau_disponibilites[i] = 0;
+    }
+    int remaining = check_couples(tableau_disponibilites, taillePopulation);
+    int position_1 = 0;
+    int position_2 = 0;
+    ListeBits liste_1;
+    ListeBits liste_2;
+    Population copie = parents;
+    while (remaining < taillePopulation) {
+        position_1 = rand() % taillePopulation;
+        position_2 = rand() % taillePopulation;
+        if (position_1 == position_2) {
+            position_2++;
+            if (position_2 == taillePopulation) {
+                position_2 = 0;
+            }
+        }
+        while (tableau_disponibilites[position_1] != 0) {
+            position_1++;
+            if (position_1 == taillePopulation) {
+                position_1 = 0;
+            }
+        }
+        tableau_disponibilites[position_1] = 1;
+        while (tableau_disponibilites[position_2] != 0) {
+            position_2++;
+            if (position_2 == taillePopulation) {
+                position_2 = 0;
+            }
+        }
+        tableau_disponibilites[position_2] = 1;
+        copie = parents;
+        int i = 0;
+        int j = 0;
+        while (i < position_1) {
+            copie = copie->next;
+            i++;
+        }
+        liste_1 = copie->individu.liste;
+        copie = parents;
+        while (j < position_2) {
+            copie = copie->next;
+            j++;
+        }
+        liste_2 = copie->individu.liste;
+        croisement_de_listes(liste_1, liste_2, pCroise);
+        remaining = check_couples(tableau_disponibilites, taillePopulation);
+    }
+    free(tableau_disponibilites);
 }

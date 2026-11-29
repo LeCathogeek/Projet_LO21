@@ -29,7 +29,7 @@ typedef struct individu_chaine {
 typedef IndividuChaine* Population;
 
 /*
-* Cette fonction permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
+* Cette procédure permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
 * --------------------------------------------------------------------------------------------------------
 * @return -> short, l'entier que l'utilisateur a entré.
 */
@@ -60,7 +60,7 @@ ListeBits initialize_bits_recursive(short longIndiv);
 int decode_bits(ListeBits liste_bits);
 
 /*
-* Cette fonction permet de croiser deux listes de bits, bits à bits avec une 
+* Cette procédure permet de croiser deux listes de bits, bits à bits avec une 
 * certaine probabilité passée en paramètre.
 * --------------------------------------------------------------------------
 * @param liste_1 -> ListeBits, pointeur sur la première liste de bits que l'on cherche à croiser avec l'autre.
@@ -90,7 +90,7 @@ float calcul_qualite_individu(Individu individu, char used_function);
 Population initialize_population(short taille_population, short longIndiv);
 
 /*
-* Cette procédure permet de trier en utilisant l'algorithme de QuickSort une population
+* Cette fonction permet de trier en utilisant l'algorithme de QuickSort une population
 * par qualité décroissante.
 * --------------------------------------------------------------------------------------
 * @param a_trier -> Population, la population que l'on souhaite trier
@@ -107,9 +107,18 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
 * @param a_analyser -> Population, la population que l'on souhaite modifier
 * @param nombre_select -> short, le nombre d'individus que l'on souhaite prendre au début et recopier.
 * @param longIndiv -> short, la longueur d'un individu
-* @return -> Population, la population sélectionnée
+* @return -> void
 */
-Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv);
+void select_meilleurs(Population a_modifier, short nombre_select, short longIndiv);
+
+/*
+* Cette fonction permet de savoir si tous les couples se sont mélangés.
+* ---------------------------------------------------------------------
+* @param tableau_disponibilites -> int* le tableau de disponibilités de nos individus.
+* @param longueurTableau -> la longueur du tableau
+* @return -> int, le nombre d'individus restants à mélanger.
+*/
+int check_couples(int* tableau_disponibilites, int longueurTableau);
 
 /*
 * Cette procédure permet de générer une nouvelle population en croisant
