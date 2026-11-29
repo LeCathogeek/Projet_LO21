@@ -212,21 +212,36 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
 * @return -> Population, la population selectionnee
 */
 Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv) {
+    // On garde en mémoire le pointeur vers le début de la population.
     Population copie = a_modifier;
+
+    // On utilise i comme variable pour mémoriser notre position dans la liste.
     int i = 0;
+
+    // On utilise go_to pour déterminer la position où venir chercher la liste qui remplacera l'actuelle s'il faut remplacer.
     int go_to = 0;
+
+    // Parcours de la population
     while (copie != NULL) {
+
+        // On ne procède au changement que si on a passé les meilleurs (déterminés par le taux de sélection)
         if (i > (nombre_select-1)) {
+
+            // On recherche l'individu qui remplacera l'actuel
             Population copie_2 = a_modifier;
             go_to = i % nombre_select;
             for (int j = 0; j < go_to; j++) {
                 copie_2 = copie_2->next;
             }
-            ListeBits nouvelle_liste = ;
-            while (copie->individu.liste != NULL) {
-                copie->individu.liste = copie->individu.liste->next;
+
+            // Puis on procède à la copie en remplaçant successivement les Liste de bits.
+            ListeBits current_1 = copie_2->individu.liste;
+            ListeBits current_2 = copie->individu.liste;
+            while (current_1 != NULL) {
+                current_2->value = current_1->value; 
+                current_1 = current_1->next;
+                current_2 = current_2->next;
             }
-            copie->individu.liste = nouvelle_liste;
         }
         copie = copie->next;
         i++;
@@ -234,21 +249,14 @@ Population select_meilleurs(Population a_modifier, short nombre_select, short lo
 }
 
 /*
-* Cette fonction permet de générer une nouvelle population en croisant
+* Cette procédure permet de générer une nouvelle population en croisant
 * deux à deux des individus pris au hasard parmi les parents.
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
 * @param taillePopulation -> short, la taille de la population de la simulation.
 * @param pCroise -> float, la probabilité que l'on intervertisse les deux listes
-* @return -> Population, la nouvelle génération d'enfants.
+* @return -> void
 */
-Population nouvelle_generation(Population parents, short taillePopulation, float pCroise) {
-    Population nouvelle_population = NULL;
-    char* pris_ou_non = malloc(sizeof(char) * taillePopulation);
-    for (int i = 0; i < taillePopulation; i++) {
-        pris_ou_non[i] = 'n';
-    }
-    croisement_de_listes(, pCroise);
-    free(pris_ou_non);
-    return nouvelle_population;
+void nouvelle_generation(Population parents, short taillePopulation, float pCroise) {
+
 }

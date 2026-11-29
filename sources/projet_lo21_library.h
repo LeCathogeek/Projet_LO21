@@ -112,13 +112,13 @@ Population tri_population(Population a_trier, short taillePopulation, short fonc
 Population select_meilleurs(Population a_modifier, short nombre_select, short longIndiv);
 
 /*
-* Cette fonction permet de générer une nouvelle population en croisant
+* Cette procédure permet de générer une nouvelle population en croisant
 * deux à deux des individus pris au hasard parmi les parents.
 * ---------------------------------------------------------------------
 * @param parents -> Population, la population que l'on souhaite utiliser comme parents.
 * @param taillePopulation -> short, la taille de la population de la simulation.
 * @param pCroise -> float, la probabilité que l'on intervertisse les deux listes
-* @return -> Population, la nouvelle génération d'enfants.
+* @return -> void
 */
-Population nouvelle_generation(Population parents, short taillePopulation, float pCroise);
+void nouvelle_generation(Population parents, short taillePopulation, float pCroise);
 #endif
