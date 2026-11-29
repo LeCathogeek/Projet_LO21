@@ -4,7 +4,10 @@
 /*
 * Cette procédure permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
 * --------------------------------------------------------------------------------------------------------
-* @return -> short, l'entier que l'utilisateur a entré.
+* @param value -> short*, un pointeur vers la valeur que l'on souhaite modifier avec l'entrée utilisateur.
+* @param borne_inf -> short, la borne inférieure de la valeur possible.
+* @param borne_sup -> short, la borne supérieure de la valeur possible.
+* @return -> void
 */
 void ask_user_short(short* value, short borne_inf, short borne_sup) {
     int ok = 0;
@@ -267,7 +270,7 @@ int check_couples(int* tableau_disponibilites, int longueurTableau) {
     int result = 0;
     for (int i = 0; i < longueurTableau; i++) {
         if (tableau_disponibilites[i] == 0) {
-            result++;
+            result--;
         }
     }
     return result;
@@ -293,7 +296,7 @@ void nouvelle_generation(Population parents, short taillePopulation, float pCroi
     ListeBits liste_1;
     ListeBits liste_2;
     Population copie = parents;
-    while (remaining < taillePopulation) {
+    while (remaining > 0) {
         position_1 = rand() % taillePopulation;
         position_2 = rand() % taillePopulation;
         if (position_1 == position_2) {

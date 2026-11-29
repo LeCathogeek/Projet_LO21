@@ -31,9 +31,12 @@ typedef IndividuChaine* Population;
 /*
 * Cette procédure permet de demander à un utilisateur d'entrer un entier pour l'utiliser dans le programme.
 * --------------------------------------------------------------------------------------------------------
-* @return -> short, l'entier que l'utilisateur a entré.
+* @param value -> short*, un pointeur vers la valeur que l'on souhaite modifier avec l'entrée utilisateur.
+* @param borne_inf -> short, la borne inférieure de la valeur possible.
+* @param borne_sup -> short, la borne supérieure de la valeur possible.
+* @return -> void
 */
-void ask_user_short(short* value, short borne_sup, short borne_inf);
+void ask_user_short(short* value, short borne_inf, short borne_sup);
 
 /*
 * Cette fonction permet d'initialiser une liste de bits suivant un paradigme itératif.
