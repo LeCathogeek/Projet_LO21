@@ -50,6 +50,19 @@ int main(int argc, char** argv) {
     }
 
     // Message de fin et code de sortie
-    printf("Bonne journée ! Au revoir !\n");
+    printf("Apres %d generations, le meilleur individu selectionne a ces caractéristiques : \n", nombre_generations);
+    printf(" - Valeur de l'individu : %d\n", decode_bits(ma_population->individu.liste));
+    printf(" - Qualite de l'individu : %.2f\n", calcul_qualite_individu(ma_population->individu, fonction));
+    ListeBits copie;
+    while (ma_population != NULL) {
+        while (ma_population->individu.liste != NULL) {
+            copie = ma_population->individu.liste->next;
+            free(ma_population->individu.liste);
+            ma_population->individu.liste = copie;
+        }
+        ma_population = ma_population->next;
+    }
+    free(ma_population);
+    printf("\nBonne journée ! Au revoir !\n");
     return 0;
 }

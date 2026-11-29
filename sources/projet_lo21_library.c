@@ -7,20 +7,28 @@
 * @return -> short, l'entier que l'utilisateur a entré.
 */
 void ask_user_short(short* value, short borne_inf, short borne_sup) {
+    int ok = 0;
+    char buffer[32];
+    long saisie;
+    char* fin;
     do {
-        char* buffer = malloc(sizeof(char) * 5);
-        char buffer_size = 0;
-        do {
-            buffer[buffer_size] = getchar();
-            buffer_size++;
-        } while (buffer[buffer_size - 1] != '\n' && buffer_size < 4);
-        buffer[buffer_size] = '\0';
-        *value = strtod(buffer, NULL);
-        free(buffer);
-        if (*value < borne_inf || borne_sup < *value) {
-            printf("Attention ! Valeur incorrecte.\n Veuillez entrer une valeur comprise entre %d et %d s'il vous plait.\n", borne_inf, borne_sup);
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+            printf("Il y a eu un probleme lors de la lecture.");
         }
-    } while (*value < borne_inf || borne_sup < *value);
+        saisie = strtol(buffer, &fin, 10);
+        if (fin == buffer || *fin != '\n') {
+            printf("Veuillez entrer un nombre entier.\n");
+        }
+        else {
+            if ((saisie < borne_inf) || (saisie > borne_sup)) {
+                printf("Valeur incorrecte. Entrez un nombre compris entre %d et %d.\n", borne_inf, borne_sup);
+            }
+            else {
+                *value = (short) saisie;
+                ok = 1;
+            }
+        }
+    } while (ok == 0);
 }
 
 /*
@@ -31,8 +39,8 @@ void ask_user_short(short* value, short borne_inf, short borne_sup) {
 */
 ListeBits initialize_bits_iterative(short longIndiv) {
     ListeBits la_liste_de_bits = NULL;
-    for (int i = 0; i < (longIndiv - 1); i++) {
-        ListeBits current = (ListeBits) malloc(sizeof(ListeBits));
+    for (int i = 0; i < longIndiv; i++) {
+        ListeBits current = (ListeBits) malloc(sizeof(Element));
         current->value = rand() % 2;
         current->next = la_liste_de_bits;
         la_liste_de_bits = current;
@@ -51,7 +59,7 @@ ListeBits initialize_bits_recursive(short longIndiv) {
         return NULL;
     }
     else {
-        ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(ListeBits));
+        ListeBits la_liste_de_bits = (ListeBits) malloc(sizeof(Element));
         la_liste_de_bits->value = rand() % 2;
         la_liste_de_bits->next = initialize_bits_recursive(longIndiv - 1);
         return la_liste_de_bits;
@@ -141,7 +149,7 @@ Population initialize_population(short taille_population, short longIndiv) {
     Population a_retourner = NULL;
     for (int i = 0; i < taille_population; i++) {
         printf("Creation de l'individu n°%d.\n", (i+1));
-        Population current = (Population) malloc(sizeof(Population));
+        Population current = (Population) malloc(sizeof(IndividuChaine));
         current->individu.longIndiv = longIndiv;
         current->individu.liste = initialize_bits_iterative(current->individu.longIndiv);
         current->next = a_retourner;
