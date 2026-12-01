@@ -2,6 +2,7 @@
 #include "projet_lo21_library.h"
 
 int main(int argc, char** argv) {
+    
     // Initialisation des nombres aléatoires et message de bienvenue.
     srand(time(NULL));
     printf("Bonjour et bienvenue dans ce super programme du projet de LO21 !\n");
