@@ -267,13 +267,16 @@ void select_meilleurs(Population a_modifier, short nombre_select, short longIndi
 * @return -> int, le nombre d'individus restants à mélanger.
 */
 int check_couples(int* tableau_disponibilites, int longueurTableau) {
-    int result = 0;
+    int restants = 0;
     for (int i = 0; i < longueurTableau; i++) {
         if (tableau_disponibilites[i] == 0) {
-            result--;
+            restants++;
         }
     }
-    return result;
+    if (longueurTableau % 2 == 1) {
+        restants++;
+    }
+    return restants;
 }
 
 /*
@@ -296,7 +299,7 @@ void nouvelle_generation(Population parents, short taillePopulation, float pCroi
     ListeBits liste_1;
     ListeBits liste_2;
     Population copie = parents;
-    while (remaining > 0) {
+    while (remaining >= 2) {
         position_1 = rand() % taillePopulation;
         position_2 = rand() % taillePopulation;
         if (position_1 == position_2) {
