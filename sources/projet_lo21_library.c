@@ -377,14 +377,16 @@ void select_meilleurs(Population a_modifier, short nombre_select, short longIndi
 */
 int check_couples(int* tableau_disponibilites, int longueurTableau) {
     int restants = 0;
+
+    // On parcourt l'entièreté de notre tableau des disponobilités de couples.
     for (int i = 0; i < longueurTableau; i++) {
+
+        // Si un individu est marqué comme disponible, on l'ajoute au nombre d'individus restants.
         if (tableau_disponibilites[i] == 0) {
             restants++;
         }
     }
-    if (longueurTableau % 2 == 1) {
-        restants++;
-    }
+    // On peut ensuite terminer le sous-programme en renvoyant le nombre d'individus restants à mélanger. 
     return restants;
 }
 
@@ -398,32 +400,51 @@ int check_couples(int* tableau_disponibilites, int longueurTableau) {
 * @return -> void
 */
 void nouvelle_generation(Population parents, short taillePopulation, float pCroise) {
+
+    // On commence notre sous-programme en créeant un tableau de disponibilités qui
+    // enregistrera si oui ou non un individu s'est mélangé avec un autre.
     int* tableau_disponibilites = (int*) malloc(sizeof(int) * taillePopulation);
     for (int i = 0; i < taillePopulation; i++) {
         tableau_disponibilites[i] = 0;
     }
+
+    // On enregistre dans une variable remaining le nombre d'individus restants à mettre en couple.
     int remaining = check_couples(tableau_disponibilites, taillePopulation);
+
+    // On initialise quelques autres variables nécessaires pour faire tourner le programme.
     int position_1 = 0;
     int position_2 = 0;
     ListeBits liste_1;
     ListeBits liste_2;
     Population copie = parents;
+
+    // Tant qu'il reste au moins deux individus (et donc que l'on peut former un couple)
     while (remaining >= 2) {
+
+        // On choisit deux positions aléatoires.
         position_1 = rand() % taillePopulation;
         position_2 = rand() % taillePopulation;
+
+        // Si on est tombé sur la même position on change la position_2 d'un cran (où on revient au début si on est à la fin).
         if (position_1 == position_2) {
             position_2++;
             if (position_2 == taillePopulation) {
                 position_2 = 0;
             }
         }
+
+        // Et tant qu'on n'a pas trouvé l'individu libre le plus proche de position_1 on le cherche jusqu'à le trouver.
         while (tableau_disponibilites[position_1] != 0) {
             position_1++;
             if (position_1 == taillePopulation) {
                 position_1 = 0;
             }
         }
+
+        // On note l'individu comme étant utilisé dans le tableau des disponibilités.
         tableau_disponibilites[position_1] = 1;
+
+        // On exécute un parcours similaire mais avec position_2.
         while (tableau_disponibilites[position_2] != 0) {
             position_2++;
             if (position_2 == taillePopulation) {
@@ -431,22 +452,34 @@ void nouvelle_generation(Population parents, short taillePopulation, float pCroi
             }
         }
         tableau_disponibilites[position_2] = 1;
+
+        // Une fois que les deux positions désirées ont été trouvée, on peut préparer le mélange.
         copie = parents;
         int i = 0;
         int j = 0;
+
+        // On sélectionne la liste de l'individu 1.
         while (i < position_1) {
             copie = copie->next;
             i++;
         }
         liste_1 = copie->individu.liste;
+
+        // Et on sélectionne la liste de l'individu 2.
         copie = parents;
         while (j < position_2) {
             copie = copie->next;
-            j++;
+            j++;ussr anthem very powerful
         }
         liste_2 = copie->individu.liste;
+
+        // On croise ces deux listes.
         croisement_de_listes(liste_1, liste_2, pCroise);
+
+        // Et on réactualise la valeur de la variable remaining.
         remaining = check_couples(tableau_disponibilites, taillePopulation);
     }
+
+    // Il ne faut pas oublier de libérer la mémoire allouée pour tableau_disponibilites.
     free(tableau_disponibilites);
 }

@@ -2,7 +2,7 @@
 #include "projet_lo21_library.h"
 
 int main(int argc, char** argv) {
-    
+
     // Initialisation des nombres aléatoires et message de bienvenue.
     srand(time(NULL));
     printf("Bonjour et bienvenue dans ce super programme du projet de LO21 !\n");
@@ -50,14 +50,20 @@ int main(int argc, char** argv) {
         select_meilleurs(ma_population, nb_a_selectionner, longIndiv);
     }
 
-    // Message de fin et code de sortie
+    // Message de fin affichant la valeur du meilleur individu et sa qualité.
     printf("Apres %d generations, le meilleur individu selectionne a ces caractéristiques : \n", nombre_generations);
     printf(" - Valeur de l'individu : %d\n", decode_bits(ma_population->individu.liste));
     printf(" - Qualite de l'individu : %.2f\n", calcul_qualite_individu(ma_population->individu, fonction));
+
+    // Il ne faut pas oublier de libérer la mémoire allouée pour la population et les listes de bits.
     ListeBits copie;
     Population copie_2;
+
+    // On parcourt l'entièreté de notre population et on libère les individus un à un.
     while (ma_population != NULL) {
         copie_2 = ma_population->next;
+
+        // Pour chaque individu, on libère sa liste de bits.
         while (ma_population->individu.liste != NULL) {
             copie = ma_population->individu.liste->next;
             free(ma_population->individu.liste);
@@ -66,6 +72,8 @@ int main(int argc, char** argv) {
         free(ma_population);
         ma_population = copie_2;
     }
+
+    // On affiche un message pour certifier que le programme est terminé et on renvoie le code de sortie approprié.
     printf("\nBonne journée ! Au revoir !\n");
     return 0;
 }
