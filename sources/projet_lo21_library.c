@@ -469,7 +469,7 @@ void nouvelle_generation(Population parents, short taillePopulation, float pCroi
         copie = parents;
         while (j < position_2) {
             copie = copie->next;
-            j++;ussr anthem very powerful
+            j++;
         }
         liste_2 = copie->individu.liste;
 
